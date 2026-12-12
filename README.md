@@ -14,7 +14,7 @@ warehouse_digital_twin/
 │   │   ├── modules/              # Kiến trúc module hóa (3D Runtime, Store, Sync, Picking...)
 │   │   ├── domain/               # Domain entities, schemas, geometry contracts
 │   │   └── types.ts              # Global type definitions
-│   ├── public/                   # 3D Assets (GLTF/GLB), textures, datasets (Kho Trong, Kho Ngoài)
+│   ├── public/                   # 3D Assets (GLTF/GLB), textures, datasets kho hàng
 │   ├── config/                   # Cấu hình warehouse topology & physical defaults
 │   ├── tests/                    # E2E & unit test suites (Node test runner)
 │   └── package.json
@@ -65,8 +65,7 @@ dotnet run --project src/Warehouse.Api
 #### Tính năng chính của Backend:
 - **Chuẩn Clean Architecture** phân tách 4 project: Core, Infrastructure, Api, Seeder.
 - **Topology Kho**: Quản lý 28 dãy kệ (`RACK-01` -> `RACK-28`), 1.680 ô chứa hàng, 3.360 vị trí pallet.
-- **GTP Kho Trong**: Quản lý đội xe AMR, trạm lấy hàng Hatch Picking Station TP6/TP8, Inbound/Outbound.
-- **Kho Ngoài TLIP**: Quản lý Container Unloading Yard, luồng kiểm tra chất lượng QC, Conveyor putaway.
+- **Vận hành Kho (Inbound / Outbound & Điều phối)**: Quản lý bãi dỡ Container, luồng kiểm tra chất lượng QC, băng chuyền đưa hàng vào kệ (Conveyor putaway), đội xe tự hành AMR và trạm lấy hàng Hatch Picking Station TP6/TP8.
 - **Keyset Cursor Pagination & Reseed Generator**: Hỗ trợ phân trang hiệu năng cao và đổi kịch bản kho động.
 
 ---
@@ -89,13 +88,11 @@ Mở trình duyệt tại: `http://localhost:3000`
 #### Tính năng chính của Frontend:
 - **3D Engine**: Three.js (`0.186.x`), React Three Fiber (`@react-three/fiber`), `@react-three/drei`.
 - **GPU Instancing First**: Sử dụng `InstancedMesh` cho hàng ngàn pallet và khung kệ, giữ draw call thấp (< 60 draw calls).
-- **Kho Ngoài (TLIP)**:
-  - Container Unloading Yard & Receiving Manifest (ASN).
-  - Phân loại Pallet ẩm mốc vào phòng sấy (Dry Room), pallet đạt chuẩn lên băng chuyền (Conveyor) đưa vào kệ.
+- **Mô phỏng Vận hành Kho**:
+  - Khu vực dỡ Container (Container Unloading Yard) & phiếu nhập hàng Receiving Manifest (ASN).
+  - Phân loại pallet ẩm mốc vào phòng sấy (Dry Room), pallet đạt chuẩn lên băng chuyền (Conveyor) đưa vào kệ.
+  - Điều phối đội xe tự hành AMR lấy hàng từ kệ chuyển đến trạm Hatch Picking TP6, bãi tập kết thùng rỗng TP8 và khu vực xếp pallet (Stacking Zone).
   - Tải file Excel cấu hình tầng kệ và floor elevation trực tiếp từ UI.
-- **Kho Trong (GTP - Goods-to-Person)**:
-  - Điều phối đội xe tự hành AMR lấy hàng từ kệ chuyển đến trạm Hatch Picking TP6.
-  - Bãi tập kết thùng rỗng TP8, khu vực xếp pallet (Stacking Zone).
 - **Tương tác Raycasting**: Tích hợp `three-mesh-bvh` cho phép hover, click kiểm tra chi tiết thông tin ô kệ, pallet, mã SKU, trạng thái tồn kho tức thì.
 
 ---
