@@ -65,7 +65,7 @@ dotnet run --project src/Warehouse.Api
 #### Tính năng chính của Backend:
 - **Chuẩn Clean Architecture** phân tách 4 project: Core, Infrastructure, Api, Seeder.
 - **Topology Kho**: Quản lý 28 dãy kệ (`RACK-01` -> `RACK-28`), 1.680 ô chứa hàng, 3.360 vị trí pallet.
-- **Vận hành Kho (Inbound / Outbound & Điều phối)**: Quản lý bãi dỡ Container, luồng kiểm tra chất lượng QC, băng chuyền đưa hàng vào kệ (Conveyor putaway), đội xe tự hành AMR và trạm lấy hàng Hatch Picking Station TP6/TP8.
+- **Vận hành Kho**: Quản lý khu vực dỡ Container (Container Unloading Yard), phiếu nhập hàng (Receiving Manifest / ASN), luồng kiểm tra chất lượng QC, xử lý hàng tại phòng sấy (Dry Room) và băng chuyền đưa hàng vào kệ (Conveyor putaway).
 - **Keyset Cursor Pagination & Reseed Generator**: Hỗ trợ phân trang hiệu năng cao và đổi kịch bản kho động.
 
 ---
@@ -89,10 +89,9 @@ Mở trình duyệt tại: `http://localhost:3000`
 - **3D Engine**: Three.js (`0.186.x`), React Three Fiber (`@react-three/fiber`), `@react-three/drei`.
 - **GPU Instancing First**: Sử dụng `InstancedMesh` cho hàng ngàn pallet và khung kệ, giữ draw call thấp (< 60 draw calls).
 - **Mô phỏng Vận hành Kho**:
-  - Khu vực dỡ Container (Container Unloading Yard) & phiếu nhập hàng Receiving Manifest (ASN).
-  - Phân loại pallet ẩm mốc vào phòng sấy (Dry Room), pallet đạt chuẩn lên băng chuyền (Conveyor) đưa vào kệ.
-  - Điều phối đội xe tự hành AMR lấy hàng từ kệ chuyển đến trạm Hatch Picking TP6, bãi tập kết thùng rỗng TP8 và khu vực xếp pallet (Stacking Zone).
-  - Tải file Excel cấu hình tầng kệ và floor elevation trực tiếp từ UI.
+  - Khu vực dỡ Container (Container Unloading Yard) & quản lý phiếu nhập hàng Receiving Manifest (ASN).
+  - Quy trình kiểm tra chất lượng (QC): phân loại pallet ẩm mốc vào phòng sấy (Dry Room), pallet đạt chuẩn lên băng chuyền (Conveyor) đưa vào hệ thống kệ lưu trữ.
+  - Quản lý cấu hình kệ lưu trữ, tải file Excel cấu hình tầng kệ và cao độ sàn (floor elevation) trực tiếp từ UI.
 - **Tương tác Raycasting**: Tích hợp `three-mesh-bvh` cho phép hover, click kiểm tra chi tiết thông tin ô kệ, pallet, mã SKU, trạng thái tồn kho tức thì.
 
 ---
